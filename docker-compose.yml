@@ -2,14 +2,14 @@ services:
   load20:
     build:
       context: .
-    container_name: load20
+    container_name: loadkeeper
     environment:
-      TARGET_LOAD: "${TARGET_LOAD:-20}"
-      LOWER_LOAD_BOUND: "${LOWER_LOAD_BOUND:-18}"
-      UPPER_LOAD_BOUND: "${UPPER_LOAD_BOUND:-22}"
-      CHECK_INTERVAL: "${CHECK_INTERVAL:-10}"
-      MIN_CPU_WORKERS: "${MIN_CPU_WORKERS:-4}"
-      MAX_CPU_WORKERS: "${MAX_CPU_WORKERS:-128}"
+      TARGET_LOAD: "${TARGET_LOAD:-3}"
+      LOWER_LOAD_BOUND: "${LOWER_LOAD_BOUND:-1}"
+      UPPER_LOAD_BOUND: "${UPPER_LOAD_BOUND:-6}"
+      CHECK_INTERVAL: "${CHECK_INTERVAL:-30}"
+      MIN_CPU_WORKERS: "${MIN_CPU_WORKERS:-1}"
+      MAX_CPU_WORKERS: "${MAX_CPU_WORKERS:-16}"
       WORKER_STEP_MULTIPLIER: "${WORKER_STEP_MULTIPLIER:-1}"
       VM_WORKERS: "${VM_WORKERS:-0}"
       HDD_WORKERS: "${HDD_WORKERS:-0}"

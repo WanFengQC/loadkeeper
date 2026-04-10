@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-TARGET_LOAD="${TARGET_LOAD:-20}"
-LOWER_LOAD_BOUND="${LOWER_LOAD_BOUND:-18}"
-UPPER_LOAD_BOUND="${UPPER_LOAD_BOUND:-22}"
-CHECK_INTERVAL="${CHECK_INTERVAL:-10}"
-MIN_CPU_WORKERS="${MIN_CPU_WORKERS:-4}"
-MAX_CPU_WORKERS="${MAX_CPU_WORKERS:-128}"
+TARGET_LOAD="${TARGET_LOAD:-3}"
+LOWER_LOAD_BOUND="${LOWER_LOAD_BOUND:-1}"
+UPPER_LOAD_BOUND="${UPPER_LOAD_BOUND:-6}"
+CHECK_INTERVAL="${CHECK_INTERVAL:-30}"
+MIN_CPU_WORKERS="${MIN_CPU_WORKERS:-1}"
+MAX_CPU_WORKERS="${MAX_CPU_WORKERS:-16}"
 WORKER_STEP_MULTIPLIER="${WORKER_STEP_MULTIPLIER:-1}"
 VM_WORKERS="${VM_WORKERS:-0}"
 HDD_WORKERS="${HDD_WORKERS:-0}"
@@ -48,15 +48,15 @@ compute_workers() {
 
   workers="$(awk -v c="${cpu_count}" -v l="${load1}" -v t="${target}" -v low="${lower_bound}" -v high="${upper_bound}" -v minw="${min_workers}" -v maxw="${max_workers}" -v m="${step_multiplier}" '
     BEGIN {
-      base = c;
+      base = 1;
       if (l < low) {
         delta = low - l;
-        w = int(base + (delta * (m * 3)) + 0.999);
+        w = int(base + (delta * (m * 2)) + 0.999);
       } else if (l > high) {
         delta = l - t;
-        w = int(base - (delta * (m * 2)) + 0.999);
+        w = int(base - (delta * m) + 0.999);
       } else {
-        w = int(base + ((t - l) * m) + 0.999);
+        w = int(base + ((t - l) * 0.5 * m) + 0.999);
       }
       if (w < minw) {
         w = minw;
