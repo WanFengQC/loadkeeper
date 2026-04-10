@@ -15,17 +15,17 @@
 - 启动时识别容器可见 CPU 数和架构
 - 周期性读取 `/proc/loadavg`
 - 以 `TARGET_LOAD` 为目标动态调整 `stress-ng --cpu` 的 worker 数
-- 默认控制区间是：低于 `15` 加压，高于 `30` 减压，目标值为 `20`
+- 默认控制区间是：低于 `18` 加压，高于 `22` 减压，目标值为 `20`
 
 默认环境变量：
 
 - `TARGET_LOAD=20`
-- `LOWER_LOAD_BOUND=15`
-- `UPPER_LOAD_BOUND=30`
-- `CHECK_INTERVAL=15`
-- `MIN_CPU_WORKERS=24`
-- `MAX_CPU_WORKERS=256`
-- `WORKER_STEP_MULTIPLIER=4`
+- `LOWER_LOAD_BOUND=18`
+- `UPPER_LOAD_BOUND=22`
+- `CHECK_INTERVAL=10`
+- `MIN_CPU_WORKERS=4`
+- `MAX_CPU_WORKERS=128`
+- `WORKER_STEP_MULTIPLIER=1`
 - `VM_WORKERS=0`
 - `HDD_WORKERS=0`
 - `MATRIX_WORKERS=0`
@@ -44,9 +44,9 @@
 
 控制逻辑：
 
-- `load1 < 15`：明显加压
-- `15 <= load1 <= 30`：围绕 `20` 小幅调节，减少抖动
-- `load1 > 30`：主动减压
+- `load1 < 18`：加压
+- `18 <= load1 <= 22`：围绕 `20` 小幅调节
+- `load1 > 22`：减压
 
 重要说明：
 
